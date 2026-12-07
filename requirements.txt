@@ -1,0 +1,35 @@
+# ─────────────────────────────────────────────
+# requirements.txt — Crypto Scanner Bot
+# Stack obligatorio definido en EXPERTO_QUANT_SCANNER_BOT skill.
+# Instalar con: pip install -r requirements.txt
+# ─────────────────────────────────────────────
+
+httpx
+websockets
+pandas
+pandas-ta
+numpy
+python-dotenv
+APScheduler
+openai>=1.13.3
+fastapi
+uvicorn
+cachetools
+psycopg2-binary
+types-psycopg2
+
+honcho
+pywebpush
+cryptography
+hyperliquid-python-sdk>=0.24.0
+eth-account>=0.8.0
+ccxt>=4.3.0
+scikit-learn
+joblib
+filelock
+pyarrow
+
+# Dependencias de Testing y QA
+pytest
+pytest-asyncio
+pytest-mock

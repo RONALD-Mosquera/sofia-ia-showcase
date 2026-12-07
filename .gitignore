@@ -1,0 +1,38 @@
+
+# 1. Cachés y Entornos Compilados (Evita colisiones de arquitectura y sobrepeso)
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+.env
+.env.local
+# 2. Suites de Pruebas y QA (No requeridos en Runtime)
+tests/
+.pytest_cache/
+pytest.ini
+test_api.py
+qa_diagnostic.py
+diagnostic_hl.py
+# 3. Scripts de Simulación y Extracción de Datos (Sandbox)
+scripts/
+backfill_equity.py
+db_reset.py
+migrate_to_postgres.py
+purge_bnb.py
+# 4. Bases de Datos Locales SQLite (Seguridad y Conflicto de I/O)
+*.db
+*.sqlite3
+portfolio_sim.db
+signals.db
+# 5. Logs y Archivos de Debugging (Evita llenar el disco del contenedor)
+*.log
+issues.txt
+issues_audio.txt
+# 6. Modelos Crudos o Datasets de Entrenamiento (Peso excesivo)
+# Solo debemos subir los binarios finales pre-entrenados (.pkl o .onnx). Excluimos datasets:
+data/*.csv
+data/*.json

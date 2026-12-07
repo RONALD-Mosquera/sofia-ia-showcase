@@ -1,0 +1,48 @@
+services:
+  sofia_bunker:
+    build: .
+    container_name: sofia_bunker
+    restart: always
+    env_file: .env
+    environment:
+      HL_RATE_RPS: "0.70"
+      HL_RATE_MIN_INTERVAL: "1.3"
+      SIGNAL_WORKER_MAX_RSS_MIB: "400.0"
+      TOTAL_PROCESS_MAX_RSS_MIB: "820.0"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    mem_limit: 1100m
+    mem_reservation: 300m
+    volumes:
+      - sofia_calib:/app/api/data
+      - sofia_models:/app/models
+    # ✅ ZERO-TRUST: Puerto 8000 vinculado SÓLO a loopback.
+    # La IP pública del VPS jamás recibirá tráfico aquí.
+    # Acceso externo: túnel SSH → ssh -L 8000:localhost:8000 root@VPS_IP
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      - sofia_db
+
+  sofia_db:
+    image: postgres:15-alpine
+    container_name: sofia_db
+    restart: always
+    env_file: .env
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: sofia_main
+    # ✅ ZERO-TRUST: PostgreSQL sellado en loopback.
+    # Sin this binding, Docker exponía 5432 a internet sin importar UFW.
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
+  sofia_calib:
+  sofia_models:

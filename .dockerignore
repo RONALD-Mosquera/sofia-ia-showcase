@@ -1,0 +1,72 @@
+# 1. Cachés y Entornos Compilados (Evita colisiones de arquitectura y sobrepeso)
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.env
+.env.local
+.venv
+# 2. Suites de Pruebas y QA (No requeridos en Runtime)
+tests/
+.pytest_cache/
+pytest.ini
+test_api.py
+# 3. Scripts de Simulación y Extracción de Datos (Sandbox)
+scripts/
+backfill_equity.py
+db_reset.py
+migrate_to_postgres.py
+purge_bnb.py
+# 4. Bases de Datos Locales SQLite (Seguridad y Conflicto de I/O)
+*.db
+*.sqlite3
+portfolio_sim.db
+signals.db
+# 5. Logs y Archivos de Debugging (Evita llenar el disco del contenedor)
+*.log
+issues.txt
+issues_audio.txt
+# 6. Modelos Crudos o Datasets de Entrenamiento (Peso excesivo)
+# Solo debemos subir los binarios finales pre-entrenados (.pkl o .onnx). Excluimos datasets:
+data/*.csv
+data/*.json
+
+
+# 8. Scripts de Diagnóstico y Herramientas Locales
+test_l1_connection.py
+debug_*.py
+
+# 9. Documentación y Manuales de Arquitectura
+*.md
+docs/
+
+# 10. Configuraciones de Entornos de Desarrollo (IDEs)
+.vscode/
+.idea/
+.project
+.gitignore
+.git/FETCH_HEAD
+.git/objects/
+# 🛡️ DIRECTIVA 5 CTO - Blindaje Institucional
+**/.git
+**/.env
+**/.env.*
+
+# Exclusiones de seguridad (Ticket A)
+patch_*.py
+fix_*.py
+unlock_system.py
+test_*.py
+check_*.py
+
+# Exclusiones Ticket B (F-27 — scripts offline/herramientas fuera de runtime)
+diagnostic_hl.py
+generate_vapid.py
+alerts/daily_reporter.py
+scanner/auto_calibrate_fenix.py
+scanner/benchmark_fenix_multitf.py
+hl_debug.json
+.coverage

@@ -1,0 +1,33 @@
+[tool.mypy]
+explicit_package_bases = true
+ignore_missing_imports = true
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+select = [
+    "E4",
+    "E7",
+    "E9",
+    "F",
+    "I",
+    "UP",
+    "B",
+]
+ignore = [
+    "E402",   # module import not at top of file (debido a sys.path.append)
+    "E701",   # multiple statements on one line
+    "E741",   # ambiguous variable name
+    "B008",   # function call in argument default
+    "B006",   # mutable argument default
+    "B904",   # raise without from
+    "B905",   # zip strict
+    "B028",   # no explicit stacklevel
+    "F401",   # unused import (protege re-exports y parches dinámicos)
+    "F841",   # unused variable
+    "BLE001", # blind exception catch
+    "TRY",    # tryceratops rules
+    "UP035",  # deprecated import (typing.Dict, typing.List)
+]
